@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String Compression Tool</title>
+  <style>
+    body {
+      background: #f0f4f8;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 400px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      padding: 32px 24px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 18px;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      padding: 10px 0;
+      background: #007bff;
+      color: #fff;
+      font-size: 17px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #output {
+      font-size: 18px;
+      color: #222;
+      background: #f9fafb;
+      border-radius: 5px;
+      padding: 10px;
+      min-height: 24px;
+      word-break: break-all;
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      color: #888;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>String Compression Tool</h2>
+    <textarea id="inputString" placeholder="Enter string to compress..."></textarea>
+    <button onclick="compressString()">Compress</button>
+    <div id="output"></div>
+    <div class="footer">Run-Length Encoding (RLE) Demo</div>
+  </div>
+  <script>
+    function compressString() {
+      const str = document.getElementById('inputString').value;
+      if (!str) {
+        document.getElementById('output').textContent = "Please enter a string.";
+        return;
+      }
+      let compressed = '';
+      let count = 1;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === str[i + 1]) {
+          count++;
+        } else {
+          compressed += str[i];
+          if (count > 1) compressed += count;
+          count = 1;
+        }
+      }
+      document.getElementById('output').textContent = "Compressed: " + compressed;
+    }
+  </script>
+</body>
+</html>
